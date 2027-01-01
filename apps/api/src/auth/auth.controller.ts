@@ -10,6 +10,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { ApiBearerAuth, ApiTags } from '@nestjs/swagger';
+import { Throttle } from '@nestjs/throttler';
 import { Response } from 'express';
 import { AuthService } from './auth.service';
 import {
@@ -61,6 +62,7 @@ export class AuthController {
     return { success: true, data: result };
   }
 
+  @Throttle({ default: { limit: 20, ttl: 60000 } })
   @Post('auth/login')
   @HttpCode(HttpStatus.OK)
   async login(
@@ -72,6 +74,7 @@ export class AuthController {
     return { success: true, data: result };
   }
 
+  @Throttle({ default: { limit: 10, ttl: 60000 } })
   @Post('auth/otp/request')
   @HttpCode(HttpStatus.OK)
   async requestOtp(@Body() dto: RequestOtpDto) {
@@ -116,6 +119,7 @@ export class AuthController {
 
   // --- STRICTLY SEPARATE ADMIN AUTHENTICATION ---
 
+  @Throttle({ default: { limit: 15, ttl: 60000 } })
   @Post('admin/auth/login')
   @HttpCode(HttpStatus.OK)
   async adminLogin(

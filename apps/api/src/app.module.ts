@@ -30,14 +30,8 @@ import { HealthModule } from './health/health.module';
     }),
     ThrottlerModule.forRoot([
       {
-        name: 'short',
-        ttl: 1000,
-        limit: 30,
-      },
-      {
-        name: 'medium',
         ttl: 60000,
-        limit: 300,
+        limit: 1200,
       },
     ]),
     PrismaModule,
