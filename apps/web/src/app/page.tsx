@@ -179,7 +179,7 @@ export default function HomePage() {
                   <p className="text-[10px] font-bold uppercase tracking-wider text-[#FF6B1A]">
                     {cat.gender}
                   </p>
-                  <p className="text-xs font-bold text-[#151515] line-clamp-1">
+                  <p className="text-[11px] sm:text-xs font-bold text-[#151515] line-clamp-2 leading-tight">
                     {cat.name}
                   </p>
                 </div>

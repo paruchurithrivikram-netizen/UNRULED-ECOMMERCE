@@ -48,10 +48,10 @@ export function HeroCarousel({ banners }: { banners: Banner[] }) {
         <AnimatePresence mode="wait">
           <motion.div
             key={active.id}
-            initial={{ opacity: 0, x: 12 }}
+            initial={{ opacity: 0.85, x: 8 }}
             animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -12 }}
-            transition={{ duration: 0.35 }}
+            exit={{ opacity: 0.85, x: -8 }}
+            transition={{ duration: 0.2 }}
             className="w-full grid grid-cols-12 items-center px-6 py-7 sm:px-10 lg:px-14 gap-4"
           >
             <div className="col-span-7 sm:col-span-7 space-y-2.5 sm:space-y-4 z-10">

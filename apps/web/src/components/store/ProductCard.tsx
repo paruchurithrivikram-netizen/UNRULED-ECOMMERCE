@@ -121,7 +121,7 @@ export function ProductCard({ product }: { product: Product }) {
           </div>
           <Link
             href={`/products/${product.slug}`}
-            className="block text-sm font-semibold text-[#151515] truncate hover:text-[#FF6B1A] transition-colors"
+            className="block text-xs sm:text-sm font-semibold text-[#151515] line-clamp-2 leading-snug hover:text-[#FF6B1A] transition-colors"
           >
             {product.name}
           </Link>
