@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 960">
+  <defs>
+    <radialGradient id="floor" cx="50%" cy="88%" r="44%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fabric" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2D2D31"/>
+      <stop offset="52%" stop-color="#1B1B1D"/>
+      <stop offset="100%" stop-color="#0E0E10"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#151515" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="800" height="960" fill="#F7F7F7"/>
+  <ellipse cx="400" cy="835" rx="220" ry="34" fill="url(#floor)"/>
+  
+    <g filter="url(#softShadow)">
+      <path d="M210 500 C210 310 310 250 410 250 C520 250 595 320 595 500 Z" fill="url(#fabric)"/>
+      <path d="M195 500 C285 460 515 470 635 555 C540 590 320 570 195 500 Z" fill="#0E0E10"/>
+      <circle cx="408" cy="248" r="14" fill="#FF6B1A"/>
+      <g transform="translate(362, 345) scale(0.45)" fill="#FF6B1A">
+        <path d="M100 10C102.8 25.5 110.5 33.2 126 36C110.5 38.8 102.8 46.5 100 62C97.2 46.5 89.5 38.8 74 36C89.5 33.2 97.2 25.5 100 10Z"/>
+        <path d="M32 45C40 49 48 52 56 54V134C56 160 72 178 100 192C128 178 144 160 144 134V54C152 52 160 49 168 45C163 54 161 62 161 72V135C161 171 138 194 100 210C62 194 39 171 39 135V72C39 62 37 54 32 45Z"/>
+        <path d="M68 62C74 64 81 65 88 65V145C88 156 91 163 94 168C79 161 68 148 68 131V62Z"/>
+        <path d="M132 62C126 64 119 65 112 65V145C112 156 109 163 106 168C121 161 132 148 132 131V62Z"/>
+      </g>
+    </g></svg>

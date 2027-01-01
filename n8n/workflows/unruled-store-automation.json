@@ -1,0 +1,103 @@
+{
+  "name": "UNRULED — Order Confirmation & WhatsApp/Email Sync",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "unruled-events",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "webhook-unruled-events",
+      "name": "UNRULED Webhook Trigger",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.event }}",
+                    "rightValue": "order.paid",
+                    "operator": { "type": "string", "operation": "equals" }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "Order Paid"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.event }}",
+                    "rightValue": "inventory.low_stock",
+                    "operator": { "type": "string", "operation": "equals" }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "Low Stock Alert"
+            },
+            {
+              "conditions": {
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.event }}",
+                    "rightValue": "order.shipped",
+                    "operator": { "type": "string", "operation": "equals" }
+                  }
+                ]
+              },
+              "renameOutput": true,
+              "outputKey": "Order Shipped"
+            }
+          ]
+        }
+      },
+      "id": "switch-event",
+      "name": "Route UNRULED Event",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "subject": "=UNRULED Order Confirmed — {{ $json.body.data.orderNumber }}",
+        "text": "=Hi, your UNRULED order {{ $json.body.data.orderNumber }} has been verified and confirmed. NO RULES. NO LIMITS."
+      },
+      "id": "send-email-paid",
+      "name": "Send Customer Confirmation Email",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [760, 180]
+    },
+    {
+      "parameters": {
+        "text": "=⚠️ LOW STOCK ALERT: {{ $json.body.data.productName }} ({{ $json.body.data.sku }}) has only {{ $json.body.data.remaining }} left!"
+      },
+      "id": "low-stock-slack",
+      "name": "Alert Operations Team",
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.2,
+      "position": [760, 320]
+    }
+  ],
+  "connections": {
+    "UNRULED Webhook Trigger": {
+      "main": [[{ "node": "Route UNRULED Event", "type": "main", "index": 0 }]]
+    },
+    "Route UNRULED Event": {
+      "main": [
+        [{ "node": "Send Customer Confirmation Email", "type": "main", "index": 0 }],
+        [{ "node": "Alert Operations Team", "type": "main", "index": 0 }]
+      ]
+    }
+  },
+  "active": false
+}

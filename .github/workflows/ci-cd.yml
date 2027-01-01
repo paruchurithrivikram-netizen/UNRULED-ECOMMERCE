@@ -1,0 +1,36 @@
+name: UNRULED CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify-api:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm install --workspace=apps/api
+      - run: npx --workspace=apps/api prisma generate
+      - run: npm run test --workspace=apps/api
+      - run: npm run build --workspace=apps/api
+
+  verify-web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm install --workspace=apps/web
+      - run: npm run test --workspace=apps/web
+      - run: npm run build --workspace=apps/web

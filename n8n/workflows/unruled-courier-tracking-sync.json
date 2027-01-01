@@ -1,0 +1,42 @@
+{
+  "name": "UNRULED — Courier Tracking Sync Back to Store",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": { "interval": [{ "field": "minutes", "minutesInterval": 15 }] }
+      },
+      "id": "schedule-trigger",
+      "name": "Every 15 Minutes",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "={{ $env.UNRULED_API_URL + '/api/n8n/inbound/order-tracking' }}",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            { "name": "X-N8N-API-KEY", "value": "={{ $env.UNRULED_N8N_INBOUND_API_KEY }}" },
+            { "name": "Content-Type", "value": "application/json" }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={ \"orderNumber\": $json.orderNumber, \"status\": $json.status, \"courierName\": $json.courierName, \"trackingNumber\": $json.awb, \"trackingUrl\": $json.trackingUrl }"
+      },
+      "id": "sync-to-unruled",
+      "name": "Sync Tracking to UNRULED API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [520, 300]
+    }
+  ],
+  "connections": {
+    "Every 15 Minutes": {
+      "main": [[{ "node": "Sync Tracking to UNRULED API", "type": "main", "index": 0 }]]
+    }
+  },
+  "active": false
+}

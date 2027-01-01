@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 960">
+  <defs>
+    <radialGradient id="floor" cx="50%" cy="88%" r="44%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fabric" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#4A4F56"/>
+      <stop offset="52%" stop-color="#373B40"/>
+      <stop offset="100%" stop-color="#23262A"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#151515" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="800" height="960" fill="#F7F7F7"/>
+  <ellipse cx="400" cy="835" rx="220" ry="34" fill="url(#floor)"/>
+  
+    <g filter="url(#softShadow)">
+      <path d="M245 190 L555 190 L590 815 L435 815 L400 415 L365 815 L210 815 Z" fill="url(#fabric)"/>
+      <!-- Waistband -->
+      <rect x="245" y="190" width="310" height="44" rx="4" fill="#23262A" opacity="0.48"/>
+      <line x1="382" y1="234" x2="372" y2="295" stroke="#FF6B1A" stroke-width="5" stroke-linecap="round"/>
+      <line x1="418" y1="234" x2="428" y2="295" stroke="#FF6B1A" stroke-width="5" stroke-linecap="round"/>
+      <!-- Cargo Utility Pockets -->
+      <rect x="218" y="405" width="76" height="135" rx="8" fill="#23262A" opacity="0.42" stroke="#23262A" stroke-width="2"/>
+             <rect x="506" y="405" width="76" height="135" rx="8" fill="#23262A" opacity="0.42" stroke="#23262A" stroke-width="2"/>
+             <rect x="218" y="405" width="76" height="28" rx="4" fill="#FF6B1A" opacity="0.9"/>
+             <rect x="506" y="405" width="76" height="28" rx="4" fill="#FF6B1A" opacity="0.9"/>
+    </g></svg>

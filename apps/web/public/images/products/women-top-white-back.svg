@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 960">
+  <defs>
+    <radialGradient id="floor" cx="50%" cy="88%" r="44%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fabric" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="52%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#DFDFDF"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#151515" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="800" height="960" fill="#F7F7F7"/>
+  <ellipse cx="400" cy="835" rx="220" ry="34" fill="url(#floor)"/>
+  
+    <g filter="url(#softShadow)">
+      <path d="M305 185 C340 215 460 215 495 185 L595 215 L650 365 L600 410 L570 355 L570 770 L230 770 L230 355 L200 410 L150 365 L205 215 Z" fill="url(#fabric)"/>
+      <!-- Neckline Rib -->
+      <path d="M305 185 C340 245 460 245 495 185 C460 210 340 210 305 185 Z" fill="#DFDFDF" opacity="0.65"/>
+      <path d="M302 187 C340 250 460 250 498 187" stroke="#DFDFDF" stroke-width="10" fill="none" stroke-linecap="round"/>
+      
+      <g transform="translate(330, 310) scale(0.7)" fill="#FF6B1A" opacity="0.9">
+               <path d="M100 10C102.8 25.5 110.5 33.2 126 36C110.5 38.8 102.8 46.5 100 62C97.2 46.5 89.5 38.8 74 36C89.5 33.2 97.2 25.5 100 10Z"/>
+               <path d="M32 45C40 49 48 52 56 54V134C56 160 72 178 100 192C128 178 144 160 144 134V54C152 52 160 49 168 45C163 54 161 62 161 72V135C161 171 138 194 100 210C62 194 39 171 39 135V72C39 62 37 54 32 45Z"/>
+               <path d="M68 62C74 64 81 65 88 65V145C88 156 91 163 94 168C79 161 68 148 68 131V62Z"/>
+               <path d="M132 62C126 64 119 65 112 65V145C112 156 109 163 106 168C121 161 132 148 132 131V62Z"/>
+             </g>
+             <text x="400" y="510" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="22" letter-spacing="8" fill="#FF6B1A">NO RULES. NO LIMITS.</text>
+      <!-- Woven Tag / Stitch -->
+      <rect x="372" y="206" width="56" height="18" rx="3" fill="#151515"/>
+      <text x="400" y="218" text-anchor="middle" font-family="Arial, sans-serif" font-size="8" font-weight="700" letter-spacing="2" fill="#FFFFFF">UNRULED</text>
+      <rect x="242" y="734" width="38" height="14" rx="3" fill="#FF6B1A"/>
+    </g></svg>

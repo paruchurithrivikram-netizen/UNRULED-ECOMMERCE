@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 960">
+  <defs>
+    <radialGradient id="floor" cx="50%" cy="88%" r="44%">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fabric" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FF8642"/>
+      <stop offset="52%" stop-color="#FF6B1A"/>
+      <stop offset="100%" stop-color="#D94E05"/>
+    </linearGradient>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#151515" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+  <rect width="800" height="960" fill="#F7F7F7"/>
+  <ellipse cx="400" cy="835" rx="220" ry="34" fill="url(#floor)"/>
+  
+    <g filter="url(#softShadow)">
+      <path d="M295 210 C285 110 340 85 400 85 C460 85 515 110 505 210 Z" fill="#D94E05"/>
+             <path d="M315 210 C310 130 350 110 400 110 C450 110 490 130 485 210 Z" fill="url(#fabric)"/>
+      <path d="M295 205 L185 245 L120 570 L185 595 L230 375 L230 760 L570 760 L570 375 L615 595 L680 570 L615 245 L505 205 C465 240 335 240 295 205 Z" fill="url(#fabric)"/>
+      <!-- Ribbed waist & cuffs -->
+      <rect x="230" y="715" width="340" height="45" rx="4" fill="#D94E05" opacity="0.45"/>
+      <rect x="120" y="555" width="66" height="32" rx="6" transform="rotate(14 145 570)" fill="#D94E05" opacity="0.5"/>
+      <rect x="612" y="555" width="66" height="32" rx="6" transform="rotate(-14 645 570)" fill="#D94E05" opacity="0.5"/>
+      <path d="M285 530 L515 530 L545 685 L255 685 Z" fill="#D94E05" opacity="0.32" stroke="#D94E05" stroke-width="2"/>
+             <line x1="278" y1="534" x2="278" y2="554" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+             <line x1="522" y1="534" x2="522" y2="554" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+      <g transform="translate(455, 325) scale(0.14)" fill="#FFFFFF">
+    <path d="M100 10C102.8 25.5 110.5 33.2 126 36C110.5 38.8 102.8 46.5 100 62C97.2 46.5 89.5 38.8 74 36C89.5 33.2 97.2 25.5 100 10Z"/>
+    <path d="M32 45C40 49 48 52 56 54V134C56 160 72 178 100 192C128 178 144 160 144 134V54C152 52 160 49 168 45C163 54 161 62 161 72V135C161 171 138 194 100 210C62 194 39 171 39 135V72C39 62 37 54 32 45Z"/>
+    <path d="M68 62C74 64 81 65 88 65V145C88 156 91 163 94 168C79 161 68 148 68 131V62Z"/>
+    <path d="M132 62C126 64 119 65 112 65V145C112 156 109 163 106 168C121 161 132 148 132 131V62Z"/>
+  </g>
+    </g></svg>
