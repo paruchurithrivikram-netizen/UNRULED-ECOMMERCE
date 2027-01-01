@@ -280,6 +280,7 @@ model InventoryAdjustment {
   admin     Admin?    @relation(fields: [adminId], references: [id], onDelete: SetNull)
 
   @@index([inventoryId, createdAt])
+  @@index([adminId])
 }
 
 model Cart {
@@ -304,6 +305,7 @@ model CartItem {
 
   @@unique([cartId, variantId])
   @@index([cartId])
+  @@index([variantId])
 }
 
 model Wishlist {
@@ -317,6 +319,7 @@ model Wishlist {
 
   @@unique([userId, productId])
   @@index([userId])
+  @@index([productId])
 }
 
 model Coupon {
@@ -380,6 +383,7 @@ model Order {
   @@index([customerEmail])
   @@index([customerPhone])
   @@index([placedAt])
+  @@index([couponId])
 }
 
 model OrderItem {
@@ -402,6 +406,7 @@ model OrderItem {
 
   @@index([orderId])
   @@index([productId])
+  @@index([variantId])
 }
 
 model Payment {
@@ -447,6 +452,7 @@ model Review {
 
   @@unique([productId, userId])
   @@index([productId, createdAt])
+  @@index([userId])
 }
 
 model Notification {
@@ -503,6 +509,7 @@ model RecentlyViewed {
 
   @@unique([userId, productId])
   @@index([userId, viewedAt])
+  @@index([productId])
 }
 
 model AuditLog {

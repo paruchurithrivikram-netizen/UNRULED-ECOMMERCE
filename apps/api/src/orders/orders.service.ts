@@ -171,6 +171,7 @@ export class OrdersService {
         const validated = await this.couponsService.validateCoupon(
           input.couponCode,
           subtotalPaise,
+          tx,
         );
         discountPaise = validated.discountPaise;
         couponId = validated.couponId;
@@ -269,7 +270,7 @@ export class OrdersService {
       }
 
       return createdOrder;
-    });
+    }, { maxWait: 10000, timeout: 15000 });
 
     await this.redis.delByPrefix('products:');
     await this.redis.delByPrefix('home:');

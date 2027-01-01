@@ -4,16 +4,21 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { DiscountType } from '@prisma/client';
+import { DiscountType, Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 
 @Injectable()
 export class CouponsService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async validateCoupon(code: string, subtotalPaise: number) {
+  async validateCoupon(
+    code: string,
+    subtotalPaise: number,
+    tx?: Prisma.TransactionClient,
+  ) {
+    const db = tx ?? this.prisma;
     const normalized = code.trim().toUpperCase();
-    const coupon = await this.prisma.coupon.findUnique({
+    const coupon = await db.coupon.findUnique({
       where: { code: normalized },
     });
 
